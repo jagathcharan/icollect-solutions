@@ -1,4 +1,4 @@
-import { RESPONSIBLE_PILLARS } from '../data/siteData';
+import { IMAGES, RESPONSIBLE_PILLARS } from '../data/siteData';
 import { Reveal, RevealItem, RevealStagger } from './Reveal';
 
 interface ResponsibleRecoverySectionProps {
@@ -11,18 +11,38 @@ export function ResponsibleRecoverySection({
   return (
     <section id="responsible-recovery" className="w-full py-space-2xl bg-surface-container-low">
       <div className="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin">
-        <Reveal className="max-w-3xl mb-space-2xl">
-          <span className="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">
-            Integrity First
-          </span>
-          <h2 className="font-headline-xl text-headline-xl-mobile md:text-headline-xl text-on-surface font-bold mt-space-xs tracking-tight [text-wrap:balance]">
-            Professional Recovery Begins with Responsible Practices.
-          </h2>
-          <p className="font-body-lg text-body-lg text-on-surface-variant mt-space-sm leading-relaxed">
-            Responsible collection practices are fundamental to maintaining trust between financial
-            institutions, their customers, and collection service providers.
-          </p>
-        </Reveal>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start mb-space-2xl">
+          <Reveal className="lg:col-span-7 max-w-3xl">
+            <span className="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">
+              Integrity First
+            </span>
+            <h2 className="font-headline-xl text-headline-xl-mobile md:text-headline-xl text-on-surface font-bold mt-space-xs tracking-tight [text-wrap:balance]">
+              Professional Recovery Begins with Responsible Practices.
+            </h2>
+            <p className="font-body-lg text-body-lg text-on-surface-variant mt-space-sm leading-relaxed">
+              Responsible collection practices are fundamental to maintaining trust between financial
+              institutions, their customers, and collection service providers.
+            </p>
+          </Reveal>
+          <Reveal className="lg:col-span-5" delay={0.1}>
+            <div className="relative rounded-xl overflow-hidden shadow-lg h-56 lg:h-full min-h-[220px]">
+              <img
+                src={IMAGES.fieldOperations}
+                alt="I Collect Solutions authorized field engagement"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary-container/70 to-transparent" />
+              <div className="absolute bottom-4 left-4 right-4 text-on-primary">
+                <p className="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">
+                  Authorized Engagement
+                </p>
+                <p className="font-title-md text-title-md font-semibold">
+                  Documented. Dignified. Client-aligned.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+        </div>
 
         <RevealStagger className="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-space-xl">
           {RESPONSIBLE_PILLARS.map((pillar) => (
@@ -57,7 +77,7 @@ export function ResponsibleRecoverySection({
                 </h3>
                 <p className="font-body-md text-body-md text-on-surface-variant mt-1 leading-relaxed">
                   We recognize the importance of professional conduct, appropriate authorization,
-                  transparent communication, and responsible recovery operations. iCollect Solutions
+                  transparent communication, and responsible recovery operations. I Collect Solutions
                   maintains absolute zero-tolerance towards unauthorized conduct.
                 </p>
               </div>

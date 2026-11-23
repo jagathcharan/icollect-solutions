@@ -7,6 +7,7 @@ import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { IndustriesSection } from './components/IndustriesSection';
 import { Navbar } from './components/Navbar';
+import { OperationsVisualSection } from './components/OperationsVisualSection';
 import { PartnerPortalView } from './components/PartnerPortalView';
 import { PartnershipCtaSection } from './components/PartnershipCtaSection';
 import { PositioningSection } from './components/PositioningSection';
@@ -99,6 +100,7 @@ export default function App() {
             <ServicesSection onEnquireService={handleEnquireService} />
             <IndustriesSection />
             <ApproachSection />
+            <OperationsVisualSection />
             <WhyChooseUsSection />
             <ResponsibleRecoverySection
               onOpenComplianceDeck={() => setComplianceModalOpen(true)}

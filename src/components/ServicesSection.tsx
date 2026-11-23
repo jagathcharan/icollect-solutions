@@ -1,4 +1,4 @@
-import { SECONDARY_SERVICES, type ServiceKey } from '../data/siteData';
+import { IMAGES, SECONDARY_SERVICES, type ServiceKey } from '../data/siteData';
 import { Reveal, RevealItem, RevealStagger } from './Reveal';
 
 interface ServicesSectionProps {
@@ -24,15 +24,16 @@ export function ServicesSection({ onEnquireService }: ServicesSectionProps) {
 
         <RevealStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
           <RevealItem className="lg:col-span-2">
-            <div className="bg-primary-container text-on-primary rounded-xl p-space-xl flex flex-col justify-between shadow-xl relative overflow-hidden h-full lift-card">
-              <span
+            <div className="bg-primary-container text-on-primary rounded-xl p-space-xl flex flex-col justify-between shadow-xl relative overflow-hidden h-full lift-card min-h-[420px]">
+              <img
+                src={IMAGES.teleCompliance}
+                alt=""
                 aria-hidden="true"
-                className="material-symbols-outlined text-[180px] absolute -right-8 -bottom-10 opacity-5 pointer-events-none text-on-primary"
-              >
-                account_balance
-              </span>
+                className="absolute inset-0 w-full h-full object-cover opacity-35"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-primary-container via-primary-container/92 to-primary-container/70" />
               <div className="space-y-space-md relative z-10">
-                <div className="inline-flex items-center gap-space-xs bg-surface/10 px-3 py-1 rounded text-tertiary-fixed font-label-sm text-label-sm uppercase tracking-widest font-semibold">
+                <div className="inline-flex items-center gap-space-xs bg-secondary/20 px-3 py-1 rounded text-secondary font-label-sm text-label-sm uppercase tracking-widest font-semibold">
                   <span className="material-symbols-outlined text-[16px]">stars</span>
                   <span>Featured Institutional Capability</span>
                 </div>
@@ -79,7 +80,7 @@ export function ServicesSection({ onEnquireService }: ServicesSectionProps) {
                 <button
                   type="button"
                   onClick={() => onEnquireService('bank-recovery')}
-                  className="inline-flex items-center text-tertiary-fixed font-title-md text-title-md font-semibold hover:underline cursor-pointer group"
+                  className="inline-flex items-center text-secondary font-title-md text-title-md font-semibold hover:underline cursor-pointer group"
                 >
                   <span>Enquire About Bank Recovery</span>
                   <span className="material-symbols-outlined ml-1 text-[18px] transition-transform group-hover:translate-x-1">

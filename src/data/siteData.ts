@@ -27,6 +27,9 @@ export const IMAGES = {
   logo: '/assets/logo.png',
   heroBoardroom: '/assets/hero-boardroom.jpg',
   opsCenter: '/assets/ops-center.jpg',
+  fieldOperations: '/assets/field-operations.jpg',
+  teleCompliance: '/assets/tele-compliance.jpg',
+  partnershipBanner: '/assets/partnership-banner.jpg',
 };
 
 export const CONTACT_EMAIL = 'icollectsolutions@gmail.com';
