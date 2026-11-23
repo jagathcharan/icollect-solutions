@@ -25,8 +25,8 @@ export interface PortfolioAccount {
 
 export const IMAGES = {
   logo: '/assets/logo.png',
-  heroBoardroom: '/assets/hero-boardroom.png',
-  opsCenter: '/assets/ops-center.png',
+  heroBoardroom: '/assets/hero-boardroom.jpg',
+  opsCenter: '/assets/ops-center.jpg',
 };
 
 export const CONTACT_EMAIL = 'icollectsolutions@gmail.com';
