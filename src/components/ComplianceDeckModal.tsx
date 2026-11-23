@@ -11,7 +11,7 @@ interface ComplianceDeckModalProps {
 const POLICY_COPY: Record<string, { subtitle: string; body: string }> = {
   'Privacy Policy': {
     subtitle: 'Sovereign Data Handling & Borrower Confidentiality Standard',
-    body: 'iCollect Solutions processes institutional portfolio records strictly as an authorized service provider under client instruction. All borrower PII, call transcripts, and settlement ledgers are encrypted at rest (AES-256) and in transit (TLS 1.3) within India-resident ISO 27001 certified data centers.',
+    body: 'iCollect Solutions processes institutional portfolio records strictly as an authorized service provider under client instruction. All borrower PII, call transcripts, and settlement ledgers are encrypted at rest (AES-256) and in transit (TLS 1.3) within India-resident data centers.',
   },
   'Terms of Service': {
     subtitle: 'Institutional Mandate & Service Level Governance',
@@ -77,7 +77,7 @@ export function ComplianceDeckModal({
                     id="compliance-modal-title"
                     className="font-headline-sm text-headline-sm font-bold"
                   >
-                    {activePolicy ? policyTitle : 'RBI Fair Practices & ISO 27001 Framework'}
+                    {activePolicy ? policyTitle : 'RBI Fair Practices Framework'}
                   </h3>
                 </div>
               </div>

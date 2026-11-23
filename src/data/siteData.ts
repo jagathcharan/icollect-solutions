@@ -381,7 +381,7 @@ export const COMPLIANCE_DECK_SECTIONS = [
       'Strict adherence to permissible calling hours (08:00 AM – 07:00 PM), verified agent authorization letters, and transparent borrower communication transcripts.',
   },
   {
-    code: 'ISO-27001-IN',
+    code: 'DATA-SEC-IN',
     title: 'Sovereign Data Containment & AES-256 Encryption',
     summary:
       'All partner ledger exports remain hosted exclusively within Indian sovereign cloud availability zones with role-based access controls and masked PII.',

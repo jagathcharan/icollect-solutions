@@ -279,7 +279,7 @@ export function PartnerPortalView({
                   {displayedSelectedAccount.region})
                 </p>
                 <p className="font-body-sm text-body-sm text-on-surface-variant">
-                  Last reconciled {displayedSelectedAccount.lastUpdated} · RBI Fair Practices &amp; ISO 27001
+                  Last reconciled {displayedSelectedAccount.lastUpdated} · RBI Fair Practices
                   audit trail verified.
                 </p>
               </div>

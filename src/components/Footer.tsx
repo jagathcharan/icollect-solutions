@@ -20,9 +20,6 @@ export function Footer({ onNavigateSection, onOpenPolicy }: FooterProps) {
             </p>
             <div className="flex flex-wrap items-center gap-space-xs">
               <span className="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-high px-2.5 py-1 rounded">
-                ISO 27001 Certified
-              </span>
-              <span className="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-high px-2.5 py-1 rounded">
                 RBI Fair Practices Compliant
               </span>
             </div>
