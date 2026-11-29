@@ -130,12 +130,6 @@ export function Footer({ onNavigateSection, onOpenPolicy }: FooterProps) {
                   {CONTACT_EMAIL}
                 </a>
               </p>
-              <p className="flex items-center gap-space-xs">
-                <span className="material-symbols-outlined text-secondary text-[18px] shrink-0">
-                  call
-                </span>
-                <span className="tabular-nums">+91 22 4900 8800</span>
-              </p>
             </div>
           </div>
         </div>

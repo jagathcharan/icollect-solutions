@@ -66,6 +66,30 @@ export function validateEnquiryForm(input: EnquiryFormInput): EnquiryValidationE
   return errors;
 }
 
+export function buildEnquiryMailto(to: string, input: EnquiryFormInput): string {
+  const subject = `Partnership Enquiry — ${input.companyName.trim()}`;
+  const body = [
+    'Hello I Collect Solutions team,',
+    '',
+    'I would like to discuss collection / recovery partnership requirements.',
+    '',
+    `Full Name: ${input.fullName.trim()}`,
+    `Organization: ${input.companyName.trim()}`,
+    `Official Email: ${input.email.trim()}`,
+    `Contact Number: ${input.phone.trim()}`,
+    `Organization Type: ${input.orgType}`,
+    `Service Required: ${input.serviceRequired}`,
+    `Approx. Portfolio Size: ${input.portfolioSize.trim() || 'Not specified'}`,
+    '',
+    'Message:',
+    input.message.trim(),
+    '',
+    'Please review and get back to me.',
+  ].join('\n');
+
+  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 export function formatReferenceId(companyName: string, sequence: number): string {
   const cleaned = companyName
     .toUpperCase()

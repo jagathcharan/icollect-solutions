@@ -7,6 +7,7 @@ import {
   type ServiceKey,
 } from '../data/siteData';
 import {
+  buildEnquiryMailto,
   formatReferenceId,
   validateEnquiryForm,
   type EnquiryFormInput,
@@ -68,22 +69,23 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
     setErrors({});
     setIsSubmitting(true);
 
-    setTimeout(() => {
-      const nextCount = submissionCount + 1;
-      const refId = formatReferenceId(formData.companyName, nextCount);
-      setSubmissionCount(nextCount);
-      setSubmittedRecord({
-        referenceId: refId,
-        companyName: formData.companyName.trim(),
-        serviceRequired: formData.serviceRequired,
-        submittedAt: new Date().toLocaleTimeString('en-IN', {
-          hour: '2-digit',
-          minute: '2-digit',
-        }),
-      });
-      setIsSubmitting(false);
-      setFormData(INITIAL_FORM);
-    }, 350);
+    const nextCount = submissionCount + 1;
+    const refId = formatReferenceId(formData.companyName, nextCount);
+    const mailtoUrl = buildEnquiryMailto(CONTACT_EMAIL, formData);
+    window.location.href = mailtoUrl;
+
+    setSubmissionCount(nextCount);
+    setSubmittedRecord({
+      referenceId: refId,
+      companyName: formData.companyName.trim(),
+      serviceRequired: formData.serviceRequired,
+      submittedAt: new Date().toLocaleTimeString('en-IN', {
+        hour: '2-digit',
+        minute: '2-digit',
+      }),
+    });
+    setIsSubmitting(false);
+    setFormData({ ...INITIAL_FORM, serviceRequired: preselectedService || '' });
   };
 
   return (
@@ -142,23 +144,6 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     </a>
                     <p className="font-body-sm text-body-sm text-on-surface-variant">
                       Inquiries typically answered within 4 business hours
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-space-md">
-                  <div className="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center text-secondary shrink-0">
-                    <span className="material-symbols-outlined text-[20px]">call</span>
-                  </div>
-                  <div>
-                    <p className="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">
-                      Official Phone
-                    </p>
-                    <p className="font-body-md text-body-md font-semibold text-on-surface tabular-nums">
-                      +91 22 4900 8800
-                    </p>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant">
-                      Mon – Sat, 9:30 AM – 6:30 PM IST
                     </p>
                   </div>
                 </div>
@@ -487,7 +472,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     <span>Transmitting Portfolio Details...</span>
                   ) : (
                     <>
-                      <span>Submit Business Enquiry</span>
+                      <span>Send Enquiry via Email</span>
                       <span className="material-symbols-outlined text-[20px]">send</span>
                     </>
                   )}
@@ -506,12 +491,12 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     </span>
                     <div>
                       <p className="font-title-md text-title-md font-semibold text-emerald-950">
-                        Enquiry Successfully Dispatched ({submittedRecord.referenceId})
+                        Email Draft Ready ({submittedRecord.referenceId})
                       </p>
                       <p className="font-body-sm text-body-sm text-emerald-900 mt-0.5">
-                        Thank you, {submittedRecord.companyName}. Our Senior Institutional Desk lead
-                        will review your portfolio parameters and connect via official email within
-                        4 business hours.
+                        Thank you, {submittedRecord.companyName}. Your mail app should open with a
+                        prefilled message to icollectsolutions@gmail.com — review, edit if needed,
+                        then send.
                       </p>
                     </div>
                   </div>

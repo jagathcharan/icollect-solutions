@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  buildEnquiryMailto,
   calculatePortfolioMetrics,
   filterPortfolioAccounts,
   formatReferenceId,
@@ -47,6 +48,25 @@ test('validateEnquiryForm accepts a complete valid institutional enquiry', () =>
 test('formatReferenceId formats deterministic institutional tracking codes', () => {
   assert.equal(formatReferenceId('Apex Mercantile Bank', 7), 'IC-APEX-0007');
   assert.equal(formatReferenceId('AB', 12), 'IC-ABX-0012');
+});
+
+test('buildEnquiryMailto prefills recipient, subject, and enquiry body', () => {
+  const href = buildEnquiryMailto('icollectsolutions@gmail.com', {
+    fullName: 'Vikram Malhotra',
+    companyName: 'Apex Mercantile Bank',
+    email: 'v.malhotra@apexbank.in',
+    phone: '+91 98765 43210',
+    orgType: 'bank',
+    serviceRequired: 'bank-recovery',
+    portfolioSize: '120 Crores',
+    message: 'Looking for SMA-1 and SMA-2 recovery support across Western India.',
+  });
+
+  assert.ok(href.startsWith('mailto:icollectsolutions@gmail.com?'));
+  assert.ok(href.includes('subject='));
+  assert.ok(href.includes('body='));
+  assert.ok(decodeURIComponent(href).includes('Apex Mercantile Bank'));
+  assert.ok(decodeURIComponent(href).includes('v.malhotra@apexbank.in'));
 });
 
 test('filterPortfolioAccounts filters by stage and text query accurately', () => {

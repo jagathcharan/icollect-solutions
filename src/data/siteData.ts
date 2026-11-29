@@ -37,11 +37,11 @@ export const CONTACT_EMAIL = 'icollectsolutions@gmail.com';
 export const OFFICE_ADDRESS =
   'No. 1157, 4th Floor, 20th Cross, 5th Main, Sector-7, HSR Layout, Bangalore 560102';
 
-export const OFFICE_MAP_EMBED_URL =
-  'https://www.google.com/maps?q=No.+1157,+4th+Floor,+20th+Cross,+5th+Main,+Sector-7,+HSR+Layout,+Bangalore+560102&output=embed';
+export const OFFICE_COORDS = { lat: 12.910456, lng: 77.632805 } as const;
 
-export const OFFICE_MAP_LINK =
-  'https://www.google.com/maps/search/?api=1&query=No.+1157,+4th+Floor,+20th+Cross,+5th+Main,+Sector-7,+HSR+Layout,+Bangalore+560102';
+export const OFFICE_MAP_EMBED_URL = `https://www.google.com/maps?q=${OFFICE_COORDS.lat},${OFFICE_COORDS.lng}&z=17&hl=en&output=embed`;
+
+export const OFFICE_MAP_LINK = `https://www.google.com/maps?q=${OFFICE_COORDS.lat},${OFFICE_COORDS.lng}&z=17`;
 
 export interface NavItem {
   id: string;
