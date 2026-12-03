@@ -7,6 +7,9 @@ import {
 import { calculatePortfolioMetrics, filterPortfolioAccounts } from '../utils/portfolio';
 
 interface PartnerPortalViewProps {
+  partnerName: string;
+  partnerEmail: string;
+  onSignOut: () => void;
   onReturnToWebsite: () => void;
   onRequestMandateExpansion: () => void;
 }
@@ -37,6 +40,9 @@ function getStageBadgeClass(stage: DebtStage): string {
 }
 
 export function PartnerPortalView({
+  partnerName,
+  partnerEmail,
+  onSignOut,
   onReturnToWebsite,
   onRequestMandateExpansion,
 }: PartnerPortalViewProps) {
@@ -80,8 +86,19 @@ export function PartnerPortalView({
             <p className="font-body-md text-body-md text-on-surface-variant mt-1">
               Real-time portfolio reconciliation view across active SMA-0 through NPA mandates.
             </p>
+            <p className="font-body-sm text-body-sm text-secondary mt-2">
+              Signed in as {partnerName} · {partnerEmail}
+            </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={onSignOut}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-outline-variant/60 bg-surface-container-lowest text-on-surface font-title-md text-sm font-semibold hover:bg-surface-container-low transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <span className="material-symbols-outlined text-[18px]">logout</span>
+              <span>Sign Out</span>
+            </button>
             <button
               type="button"
               onClick={onReturnToWebsite}

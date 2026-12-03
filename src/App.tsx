@@ -9,6 +9,12 @@ import { IndustriesSection } from './components/IndustriesSection';
 import { Navbar } from './components/Navbar';
 import { OperationsVisualSection } from './components/OperationsVisualSection';
 import { PartnerPortalView } from './components/PartnerPortalView';
+import {
+  clearPartnerSession,
+  loadPartnerSession,
+  PartnerSignIn,
+  type PartnerSession,
+} from './components/PartnerSignIn';
 import { PartnershipCtaSection } from './components/PartnershipCtaSection';
 import { PositioningSection } from './components/PositioningSection';
 import { ResponsibleRecoverySection } from './components/ResponsibleRecoverySection';
@@ -22,6 +28,9 @@ export default function App() {
   const [preselectedService, setPreselectedService] = useState<ServiceKey | ''>('');
   const [complianceModalOpen, setComplianceModalOpen] = useState(false);
   const [activePolicyTitle, setActivePolicyTitle] = useState<string | null>(null);
+  const [partnerSession, setPartnerSession] = useState<PartnerSession | null>(() =>
+    loadPartnerSession()
+  );
 
   const scrollToSection = useCallback((sectionId: string) => {
     setActiveSection(sectionId);
@@ -44,6 +53,11 @@ export default function App() {
   const handleToggleView = useCallback((nextView: 'landing' | 'portal') => {
     setActiveView(nextView);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handlePartnerSignOut = useCallback(() => {
+    clearPartnerSession();
+    setPartnerSession(null);
   }, []);
 
   useEffect(() => {
@@ -84,14 +98,24 @@ export default function App() {
 
       <main className="w-full pt-[5.5rem] bg-surface flex-1">
         {activeView === 'portal' ? (
-          <PartnerPortalView
-            onReturnToWebsite={() => handleToggleView('landing')}
-            onRequestMandateExpansion={() => {
-              setActiveView('landing');
-              setPreselectedService('reporting');
-              setTimeout(() => scrollToSection('contact'), 80);
-            }}
-          />
+          partnerSession ? (
+            <PartnerPortalView
+              partnerName={partnerSession.name}
+              partnerEmail={partnerSession.email}
+              onSignOut={handlePartnerSignOut}
+              onReturnToWebsite={() => handleToggleView('landing')}
+              onRequestMandateExpansion={() => {
+                setActiveView('landing');
+                setPreselectedService('reporting');
+                setTimeout(() => scrollToSection('contact'), 80);
+              }}
+            />
+          ) : (
+            <PartnerSignIn
+              onSignedIn={setPartnerSession}
+              onCancel={() => handleToggleView('landing')}
+            />
+          )
         ) : (
           <div className="flex flex-col w-full text-on-surface">
             <HeroSection onNavigateSection={scrollToSection} />
