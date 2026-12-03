@@ -170,6 +170,15 @@ export function Footer({ onNavigateSection, onOpenPolicy }: FooterProps) {
               ))}
             </div>
           </div>
+          <p className="pt-space-md text-center font-body-sm text-body-sm text-on-surface-variant">
+            Website managed and developed by{' '}
+            <a
+              href="mailto:jagathcharan2004@gmail.com"
+              className="font-semibold text-secondary hover:text-on-secondary-container transition-colors"
+            >
+              jagathcharan
+            </a>
+          </p>
         </div>
       </div>
     </footer>
