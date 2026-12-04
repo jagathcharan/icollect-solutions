@@ -5,17 +5,10 @@ import { BrandMark } from './BrandMark';
 
 interface NavbarProps {
   activeSection: string;
-  activeView: 'landing' | 'portal';
   onNavigateSection: (sectionId: string) => void;
-  onToggleView: (view: 'landing' | 'portal') => void;
 }
 
-export function Navbar({
-  activeSection,
-  activeView,
-  onNavigateSection,
-  onToggleView,
-}: NavbarProps) {
+export function Navbar({ activeSection, onNavigateSection }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -26,14 +19,17 @@ export function Navbar({
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileMenuOpen]);
+
   const handleNavClick = (sectionId: string) => {
     setMobileMenuOpen(false);
-    if (activeView !== 'landing') {
-      onToggleView('landing');
-      setTimeout(() => onNavigateSection(sectionId), 60);
-    } else {
-      onNavigateSection(sectionId);
-    }
+    // Wait for mobile drawer to close so scroll position is correct on phones
+    window.setTimeout(() => onNavigateSection(sectionId), mobileMenuOpen ? 120 : 0);
   };
 
   return (
@@ -73,7 +69,7 @@ export function Navbar({
           className="hidden lg:flex items-center gap-4 xl:gap-5"
         >
           {NAV_ITEMS.map((item) => {
-            const isActive = activeView === 'landing' && activeSection === item.id;
+            const isActive = activeSection === item.id;
             return (
               <a
                 key={item.id}
@@ -113,36 +109,12 @@ export function Navbar({
 
           <button
             type="button"
-            onClick={() => onToggleView(activeView === 'portal' ? 'landing' : 'portal')}
-            aria-label={
-              activeView === 'portal'
-                ? 'Return to public website'
-                : 'Open Institutional Partner Portal'
-            }
-            title={
-              activeView === 'portal'
-                ? 'Return to Public Website'
-                : 'Institutional Partner Portal'
-            }
-            className={`w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer shrink-0 hover:scale-105 ${
-              activeView === 'portal'
-                ? 'bg-secondary text-on-secondary ring-2 ring-secondary/30'
-                : 'bg-primary text-on-primary hover:bg-inverse-surface'
-            }`}
-          >
-            <span className="material-symbols-outlined text-[18px]">
-              {activeView === 'portal' ? 'public' : 'person'}
-            </span>
-          </button>
-
-          <button
-            type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className="lg:hidden w-10 h-10 rounded-lg border border-outline-variant/50 flex items-center justify-center text-on-surface hover:bg-surface-container-low cursor-pointer"
+            className="lg:hidden w-11 h-11 rounded-lg border border-outline-variant/50 flex items-center justify-center text-on-surface hover:bg-surface-container-low cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[22px]">
+            <span className="material-symbols-outlined text-[24px]">
               {mobileMenuOpen ? 'close' : 'menu'}
             </span>
           </button>
@@ -152,48 +124,41 @@ export function Navbar({
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:hidden overflow-hidden bg-surface-container-lowest border-t border-outline-variant/30 shadow-lg"
+            key="mobile-nav"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:hidden absolute left-0 right-0 top-full bg-surface-container-lowest border-b border-outline-variant/30 shadow-xl max-h-[min(75vh,520px)] overflow-y-auto"
           >
             <nav
               aria-label="Mobile navigation"
-              className="flex flex-col space-y-1 px-margin-mobile py-space-md"
+              className="flex flex-col gap-1 px-margin-mobile py-space-md"
             >
-              {NAV_ITEMS.map((item) => (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick(item.id);
-                  }}
-                  className="px-3 py-2.5 rounded-lg text-body-md font-medium text-on-surface hover:bg-surface-container-low transition-colors"
-                >
-                  {item.label}
-                </a>
-              ))}
-              <div className="pt-2 flex flex-col gap-2 border-t border-outline-variant/20 mt-2">
-                <button
-                  type="button"
-                  onClick={() => handleNavClick('contact')}
-                  className="w-full py-3 rounded-lg bg-primary text-on-primary font-title-md text-sm font-semibold"
-                >
-                  Partner With Us
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onToggleView(activeView === 'portal' ? 'landing' : 'portal');
-                  }}
-                  className="w-full py-2.5 rounded-lg bg-surface-container-low text-on-surface font-title-md text-sm font-semibold"
-                >
-                  {activeView === 'portal' ? 'Public Website' : 'Institutional Partner Portal'}
-                </button>
-              </div>
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleNavClick(item.id)}
+                    className={`w-full text-left px-4 py-3.5 rounded-lg text-base font-medium transition-colors cursor-pointer min-h-[48px] ${
+                      isActive
+                        ? 'bg-surface-container text-on-surface font-semibold'
+                        : 'text-on-surface hover:bg-surface-container-low'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+              <button
+                type="button"
+                onClick={() => handleNavClick('contact')}
+                className="mt-2 w-full py-3.5 rounded-lg bg-primary text-on-primary font-title-md text-sm font-semibold min-h-[48px] cursor-pointer"
+              >
+                Partner With Us
+              </button>
             </nav>
           </motion.div>
         )}
